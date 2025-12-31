@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year ❄️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+body{
+  background:linear-gradient(to bottom,#cce7ff,#ffffff);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.snow{
+  position:fixed;
+  top:0;
+  width:100%;
+  height:100%;
+  background:url("https://i.ibb.co/7vKzqDk/snow.gif");
+  opacity:0.4;
+  pointer-events:none;
+}
+section{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.card{
+  background:rgba(255,255,255,0.8);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  padding:30px;
+  max-width:900px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+  animation:fade 1.2s ease;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+img{
+  max-width:100%;
+  border-radius:15px;
+  margin:15px 0;
+}
+button{
+  margin:10px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#003366;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+button:hover{
+  background:#0055aa;
+}
+input{
+  padding:12px;
+  width:80%;
+  max-width:280px;
+  border-radius:25px;
+  border:none;
+  outline:none;
+  margin-top:15px;
+}
+.hidden{display:none;}
+.gallery img{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  margin:10px;
+}
+</style>
+</head>
+
+<body>
+<div class="snow"></div>
+
+<!-- FRONT -->
+<section id="front">
+<div class="card">
+<h1>❄️ Happy New Year 2025 ❄️</h1>
+<img src="shaily.jpeg">
+<p>From my heart to yours 💙<br>Enter your name to unlock something special.</p>
+<input id="name" placeholder="Enter your name">
+<br>
+<button onclick="enter()">Enter ✨</button>
+</div>
+</section>
+
+<!-- FRIEND PAGE -->
+<section id="friend" class="hidden">
+<div class="card">
+<h1 id="fname"></h1>
+<img id="mainPhoto">
+<br>
+<button onclick="showJourney()">Our Journey 📸</button>
+<button onclick="showMessage()">Small Message 💌</button>
+</div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" class="hidden">
+<div class="card">
+<h1>Our Journey ❄️</h1>
+<div class="gallery" id="journeyPhotos"></div>
+<button onclick="goBack()">⬅ Back</button>
+</div>
+</section>
+
+<!-- MESSAGE -->
+<section id="messageSec" class="hidden">
+<div class="card">
+<h1>For You 💙</h1>
+<p id="msg"></p>
+<p style="margin-top:20px;font-weight:bold;">– Shaily</p>
+<button onclick="goBack()">⬅ Back</button>
+</div>
+</section>
+
+<script>
+const friends={
+"kratika":{
+  name:"Kratika 💕",
+  photo:"krati8.jpeg",
+
+  welcome:"Happy New Year, moti 🥹💖",
+
+  journey:{
+    memories:{
+      title:"Our Beautiful Memories ✨",
+      photos:[
+        "krati1.jpeg","krati2.jpeg","krati3.jpeg","krati4.jpeg","krati5.jpeg",
+        "krati6.jpeg","krati7.jpeg","krati8.jpeg","krati9.jpeg","krati10.jpeg",
+        
+      ]
+    }
+  },
+
+  finalMessage:`Happy New Year moti 🥹💖  
+I love you so much ❤️
+
+Tujhe bhi college mil gaya aur mujhe bhi naukri 🧿✨  
+Hamesha khush rehna, masti karna, life enjoy karna 💃🕺  
+
+Kisi ki nahi sochna, khush rehna 💫  
+Jo karna hai woh karna, bina dare 💪  
+
+Aur iss new year ko fresh start karna  
+Sabke judgements chhod kar 🕊️  
+
+Okayyyy moti byyy 🥺  
+Happy New Year once again 🎉💖`
+},
+
+"aashika":{
+  name:"Aashika 🌸",
+  photo:"aashi3.jpeg",
+
+  welcome:"Happy New Year, Aashiii 🥹💖",
+
+  journey:{
+    memories:{
+      title:"Our Precious Memories ✨",
+      photos:[
+        "aashi1.jpeg","aashi2.jpeg","aashi3.jpeg","aashi4.jpeg",
+        "aashi5.jpeg","aashi6.jpeg","aashi7.jpeg","aashi8.jpeg"
+      ]
+    }
+  },
+  finalMessage:`Happy New Year, Aashiii 🥹💖  
+I love you so much ❤️  
+Mere pyaare se dost 🫂
+
+I think jab se hum alag-alag jagah gaye hain,  
+tab se hum aur bhi close ho gaye hain 🤍  
+
+I hope ab tumhari dosti acche se chale ✨  
+Baaki I know you are my babyyyyyy 🥺💕
+
+Ab acche se new year start karte hain  
+Fresh mind aur fresh memories ke saath 🌸  
+
+Okkkkkk? 🥹  
+I miss you so muchhhhh 💖`
+},
+
+"pari":{
+ name:"Pari ✨",
+ photo:"shaily_pari.jpg",
+ journey:["p1.jpg","p2.jpg"],
+ message:"Simple bond, pure heart. Always thankful for you 💙"
+},
+"iram":{
+ name:"Iram 🌙",
+ photo:"shaily_iram.jpg",
+ journey:["i1.jpg","i2.jpg"],
+ message:"You’ve been strong and kind. I admire you 💙"
+},
+"shraddha":{
+ name:"Shraddha 🌼",
+ photo:"shaily_shraddha.jpg",
+ journey:["s1.jpg","s2.jpg"],
+ message:"Thank you for all the comfort and memories 💙"
+},
+"mayur":{
+ name:"Mayur 🤍",
+ photo:"mayur4.jpeg",
+
+ welcome:"Happy New Year, Mayur! 🎉\nI hope this year brings you more success, happiness, and everything you’ve been working for.\nStay happy always 😊",
+
+ journey:{
+   firstChat:{
+     title:"Our First Conversation 💬",
+     photos:["firstconversation1.jpeg","firstconversion2.jpeg"]
+   },
+   flirting:{
+     title:"Your Flirting Skills 😄",
+     photos:["flirting1.jpeg","flirting2.jpeg"]
+   },
+   journey:{
+     title:"This is the Mayur’s Journey 🤍",
+     photos:[
+       "mayur1.jpeg","mayur2.jpeg","mayur3.jpeg","mayur4.jpeg","mayur5.jpeg",
+       "mayur6.jpeg","mayur7.jpeg","mayur8.jpeg","mayur9.jpeg","mayur10.jpeg","mayur11.jpeg","mayur12.jpeg","mayur13.jpeg","mayur14.jpeg"
+     ]
+   }
+ },
+
+ finalMessage:`Happy New Year, Mayur.
+
+I know I’ve apologized many times, and you asked me to stop, but I’m honestly feeling very bad. You’re not talking to me the way you used to, and it really hurts.
+
+Please leave all those things behind. Whatever I did was influenced by my friends—I never meant to hurt you.
+
+You are truly a very good friend to me, and you matter a lot.
+
+Let’s start this new year with good things, a fresh heart, and positivity.`
+}
+
+};
+
+let current;
+
+function enter(){
+ let n=document.getElementById("name").value.toLowerCase().trim();
+ if(!friends[n]){alert("Enter correct name 😊");return;}
+ current=friends[n];
+ document.getElementById("front").classList.add("hidden");
+ document.getElementById("friend").classList.remove("hidden");
+ document.getElementById("fname").innerText=current.name;
+ document.getElementById("mainPhoto").src=current.photo;
+}
+
+function showJourney(){
+ document.getElementById("friend").classList.add("hidden");
+ document.getElementById("journey").classList.remove("hidden");
+
+ let div=document.getElementById("journeyPhotos");
+ div.innerHTML="";
+
+ Object.values(current.journey).forEach(sec=>{
+   let h=document.createElement("h2");
+   h.innerText=sec.title;
+   h.style.margin="20px 0";
+   div.appendChild(h);
+
+   sec.photos.forEach(p=>{
+     let i=document.createElement("img");
+     i.src=p;
+     div.appendChild(i);
+   });
+ });
+}
+
+
+function showMessage(){
+ document.getElementById("friend").classList.add("hidden");
+ document.getElementById("messageSec").classList.remove("hidden");
+document.getElementById("msg").innerText=current.finalMessage;
+
+}
+
+function goBack(){
+ document.getElementById("journey").classList.add("hidden");
+ document.getElementById("messageSec").classList.add("hidden");
+ document.getElementById("friend").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
